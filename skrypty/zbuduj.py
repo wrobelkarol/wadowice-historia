@@ -288,7 +288,9 @@ def buduj_rekordy(pliki, ustawienia):
                 obszary.append({"type": "Feature", "geometry": {"type": "MultiLineString", "coordinates": linie}, "properties": {
                     "id": oid, "etykieta": wnetrze[len(wnetrze) // 2]}})
                 w.update(rodzaj="linia", obszar=oid, linia_typ="rzeka" if usta.get("rzeka") else "trasa", etykieta_xy=obszary[-1]["properties"]["etykieta"])
-            elif r["typ"] in TYPY_OBSZAROWE or (obszarowe and usta.get("miejscowosci")):
+                if usta.get("podpis_mapki"):
+                    w["podpis_mapki"] = usta["podpis_mapki"]
+            elif r["typ"] in TYPY_OBSZAROWE or usta.get("miejscowosci"):
                 nazwy = usta.get("miejscowosci") or ([r["miejscowosc"]] if r["miejscowosc"] else [])
                 w["przyblizony"] = bool(usta.get("przyblizony"))
                 pierscienie, opisane, brak = [], [], []
@@ -423,7 +425,8 @@ def podstrona_wydarzenia(w, wg_sluga, wymiary, obszary_ind, wygenerowano):
         t.append(f'<div class="ob-przyblizony"><b>Data szacowana: {e(w["data"])}.</b> Źródło nie podaje daty. Podstawa szacunku: {e(w["szacunek_podstawa"])} Pewność szacunku: {e({"wysoka": "wysoka", "srednia": "średnia", "niska": "niska"}.get(w["szacunek_pewnosc"], w["szacunek_pewnosc"]))}.</div>')
     elif w["data_uwagi"]:
         t.append(f'<p class="uwagi">{e(w["data_uwagi"])}</p>')
-    miejsce = w["miejscowosc"] or w.get("kontekst") or ("zjawisko obszarowe, bez jednej miejscowości" if w["obszarowe"] else "region, bez jednej miejscowości")
+    miejsce = w["miejscowosc"] or w.get("kontekst") or ("zjawisko obszarowe, bez jednej miejscowości" if w["obszarowe"]
+                                                       else ("powiat" if w["zakres"] == "powiat" else "region") + ", bez jednej miejscowości")
     if w["szara"]:
         miejsce += " (poza powiatem)"
     meta = [("Miejsce", miejsce)]
@@ -522,7 +525,7 @@ def mini_mapa(w, wym, obszary_ind):
         for pol in f["geometry"]["coordinates"]:
             for r in pol:
                 d += "M" + "L".join(f"{geo.rzut(p)[0]:.2f} {geo.rzut(p)[1]:.2f}" for p in r) + "Z"
-        kol = {"epidemia": ("#f5c800", "#a88900"), "epizootia": ("#e8791e", "#a8540f"), "glod": ("#8a5a2b", "#5f3c1b"), "osadnictwo": ("#6f9a5a", "#47703a")}.get(w["typ"], ("#7a7a7a", "#4f4f4f"))
+        kol = {"epidemia": ("#f5c800", "#a88900"), "epizootia": ("#e8791e", "#a8540f"), "glod": ("#8a5a2b", "#5f3c1b"), "osadnictwo": ("#6f9a5a", "#47703a"), "zmiana_wladzy_granic": ("#4f6d8f", "#33495f")}.get(w["typ"], ("#7a7a7a", "#4f4f4f"))
         warstwy.append(f'<path d="{d}" fill="{kol[0]}" fill-opacity="0.5" fill-rule="evenodd" stroke="{kol[1]}" stroke-width="0.12"/>')
         x, y = geo.rzut(f["properties"]["etykieta"])
         warstwy.append(f'<text x="{x:.2f}" y="{y:.2f}" text-anchor="middle" class="mini-etykieta">{e(w["miejsce_obszaru"] if "," not in w["miejsce_obszaru"] else "")}</text>')
@@ -537,6 +540,7 @@ def mini_mapa(w, wym, obszary_ind):
         else:
             warstwy.append(f'<path d="{d}" fill="none" stroke="#d10a11" stroke-width="0.26" stroke-dasharray="0.8 0.5"/>')
             podpis = "Linia jest schematem, nie dokładnym przebiegiem."
+        podpis = w.get("podpis_mapki") or podpis
     elif w.get("hipoteza"):
         podpis = "Hipoteza nie wskazuje jednego miejsca, dlatego nie ma jej na mapie."
     elif w["powod_listy"] == "zjawisko obszarowe":
@@ -676,9 +680,10 @@ def strona_o_projekcie(wszystkie, epoki, wygenerowano, projekt):
 <li>Mapa pokazuje dzisiejsze granice powiatu i gmin, choć wydarzenia działy się w innych ustrojach i podziałach administracyjnych.</li>
 <li>Kropka stoi w środku miejscowości według OSM, a nie w dokładnym miejscu zdarzenia. Kropki jednej miejscowości są rozsunięte tylko po to, by dało się je kliknąć.</li>
 <li>Obszar epidemii, zarazy bydła lub głodu to dzisiejsza granica wskazanej miejscowości. Gdy źródło jest mniej dokładne albo granicy brak, podstrona wydarzenia ma oznaczenie „obszar przybliżony”.</li>
+<li>Obszar przy zmianie władzy lub granic to dzisiejsze granice miejscowości, które źródła z nią łączą, a nie zasięg całej zmiany.</li>
 <li>Zjawiska obejmujące obszar większy od powiatu są nakładką na cały widok, bez granic: dawnych granic nie ma w danych. Gdy źródło nie pozwala ustalić obszaru, nakładka obejmuje powiat i ma podpis „zasięg nieokreślony”.</li>
 <li>Zjawiska poza zasięgiem mapy mają znacznik ze strzałką na krawędzi, a przycisk „Pokaż szerszy kontekst” pokazuje je w przybliżonym położeniu: w miejscu nazwanym w źródle, a nie w dokładnych granicach zjawiska.</li>
-<li>Trasy na mapie to schematyczne linie między miejscami wskazanymi w źródłach, a nie dokładny przebieg dróg. Linia rzeki to jej dzisiejszy bieg, a nie zasięg zalania.</li>
+<li>Trasy na mapie to schematyczne linie między miejscami wskazanymi w źródłach, a nie dokładny przebieg dróg. Linia rzeki to jej dzisiejszy bieg, a nie zasięg zalania ani wytyczona granica.</li>
 <li>Gdy źródło nie podaje daty, pokazujemy szacunek ze znaczkiem „ok.” i przerywanym obrysem. Podstawa szacunku jest na podstronie wydarzenia. Gdy źródła podają różne daty, opis różnic też jest na podstronie.</li>
 <li>Część źródeł papierowych i rękopiśmiennych nie została sprawdzona bezpośrednio, tylko przez opracowania, które je cytują.</li>
 </ul>

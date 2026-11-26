@@ -1,5 +1,5 @@
 {
-  "_opis": "Ręczne wskazanie obszaru, gdy nie wynika wprost z pól rekordu. id → miejscowości (nazwy z OSM), notatka widoczna na podstronie, przyblizony: oznaczenie „obszar przybliżony”, linia: schematyczna trasa przez miejscowości, rzeka: plik z dane/geo, kontekst: miejsce z dane/kontekst_miejsca.json dla zjawisk poza zasięgiem mapy, punkt_miedzy: położenie w połowie drogi między miejscowościami, lata: osobne lata dla suwaka, data_tekst: data do pokazania, gdy lata nie tworzą ciągłego okresu. Bez wpisu i bez miejscowości rekord zostaje tylko na liście.",
+  "_opis": "Ręczne wskazanie obszaru, gdy nie wynika wprost z pól rekordu. id → miejscowości (nazwy z OSM; działa też dla rekordów nieobszarowych, np. zmiany władzy), notatka widoczna na podstronie, przyblizony: oznaczenie „obszar przybliżony”, linia: schematyczna trasa przez miejscowości, rzeka: plik z dane/geo, kontekst: miejsce z dane/kontekst_miejsca.json dla zjawisk poza zasięgiem mapy, punkt_miedzy: położenie w połowie drogi między miejscowościami, podpis_mapki: własny podpis małej mapki dla linii, lata: osobne lata dla suwaka, data_tekst: data do pokazania, gdy lata nie tworzą ciągłego okresu. Bez wpisu i bez miejscowości rekord zostaje tylko na liście.",
   "0000-0966-C-011": {
     "miejscowosci": [
       "Sosnowice",
@@ -207,5 +207,83 @@
       1744
     ],
     "notatka": "Źródło wymienia tylko pojedyncze lata głodowe w Małopolsce, nie ciągły okres."
+  },
+  "0966-1300-B-001": {
+    "kontekst": "Koźle",
+    "notatka": "Kropka umowna w Koźlu. Źródło mówi o spustoszeniu ziem księcia opolskiego po Opole, Koźle i Odrę, a Koźle to jeden z tych nazwanych punktów. Kropka wskazuje tylko kierunek, nie konkretne miejsce zniszczeń. Źródła o wyprawie nie wymieniają żadnej miejscowości powiatu."
+  },
+  "0966-1300-C-008": {
+    "kontekst": "Kraków",
+    "notatka": "Kropka umowna w Krakowie, który według źródła był oblegany. Najazd objął szerszy obszar: Małopolskę i Górny Śląsk, z trasą przez Olkusz i Bytom. Źródła nie wiążą go z powiatem."
+  },
+  "0966-1300-C-009": {
+    "kontekst": "Kraków",
+    "notatka": "Kropka umowna w Krakowie, złupionym wraz z okolicą. Najazd objął szerszy obszar, m.in. Mogiłę i Szczyrzyc, z oddziałami w kierunku Bytomia i odwrotem przez Jasło. Źródła nie wiążą go z powiatem."
+  },
+  "0966-1300-C-013": {
+    "kontekst": "Kraków",
+    "notatka": "Kropka umowna w Krakowie: wskazuje ziemię krakowską, a nie miejsce zdarzenia ani granice czeskich rządów. Źródła nie wiążą tych rządów z powiatem."
+  },
+  "0966-1300-C-014": {
+    "kontekst": "Kraków",
+    "notatka": "Kropka umowna w Krakowie, którego dotyczy spór: nie wiadomo, czy wojska Brzetysława go zniszczyły lub zajęły. Sam najazd dotknął Wielkopolskę i Śląsk. Źródła nie wymieniają powiatu."
+  },
+  "1300-1445-B-005": {
+    "miejscowosci": [
+      "Wadowice",
+      "Spytkowice"
+    ],
+    "przyblizony": true,
+    "notatka": "Akt dotyczy całego księstwa oświęcimskiego, a hołd złożono w Bytomiu. Zaznaczono dzisiejsze granice Wadowic i Spytkowic, które akt wymienia jako miasteczka w tej ziemi. To nie są granice księstwa ani lenna."
+  },
+  "1300-1445-B-006": {
+    "miejscowosci": [
+      "Wadowice",
+      "Roczyny",
+      "Nidek"
+    ],
+    "przyblizony": true,
+    "notatka": "Obszar umowny: dzisiejsze granice miejscowości powiatu, które źródła łączą z tym podziałem. Wadowice według opracowania znalazły się w części zatorskiej, a przez rejon Roczyn i Nidku (według odczytania nazw z aktu) biegła granica działu oświęcimskiego. To nie są granice nowych księstw; przebiegu granicy przez wsie powiatu nie opracowano."
+  },
+  "1300-1445-C-006": {
+    "kontekst": "Oświęcim",
+    "notatka": "Kropka umowna w Oświęcimiu, przez który według źródła prowadziła droga z Krakowa przez Pszczynę na Morawy i do Czech. To szlak, nie punkt, a jego przebiegu nie narysowano. Źródło nie wskazuje drogi przez dzisiejszy powiat."
+  },
+  "1300-1445-C-007": {
+    "kontekst": "Cieszyn",
+    "notatka": "Kropka umowna w Cieszynie. Źródło mówi o przemarszu przez księstwa oświęcimskie, raciborskie i cieszyńskie i nie podaje miejscowości na trasie: kropka wskazuje tylko kierunek, nie postój ani trasę. Przejścia przez dzisiejszy powiat nie można przyjąć."
+  },
+  "1300-1445-C-008": {
+    "kontekst": "Będzin",
+    "notatka": "Kropka umowna w Będzinie: według J. Rajmana W. Korta, pisząc o walkach z 1433 r. na pograniczu śląsko-małopolskim, miał na myśli głównie walki pod Będzinem. Zjawisko dotyczy szerszego obszaru i nie jest dowodem działań husytów w powiecie."
+  },
+  "1445-1564-A-003": {
+    "kontekst": "Oświęcim",
+    "notatka": "Kropka umowna w Oświęcimiu: miejsce napadu nie jest znane. Wiadomo tylko, że napadnięto ich w drodze, po wyjściu z zamku w Oświęcimiu."
+  },
+  "1445-1564-B-001": {
+    "kontekst": "Oświęcim",
+    "notatka": "Kropka umowna w Oświęcimiu: źródło mówi o pasie ziemi krakowskiej od strony Oświęcimia i nie wymienia miejscowości. Kropka wskazuje tylko kierunek, samego pasa nie wyznaczono. Źródło nie pozwala stwierdzić, że obejmował powiat."
+  },
+  "1445-1564-B-004": {
+    "miejscowosci": [
+      "Nidek",
+      "Roczyny"
+    ],
+    "przyblizony": true,
+    "notatka": "Akt dotyczy sprzedaży całego księstwa oświęcimskiego. Zaznaczono dzisiejsze granice Nidku i Roczyn, wymienionych w akcie i leżących dziś w powiecie. To nie jest zasięg księstwa."
+  },
+  "1445-1564-B-010": {
+    "rzeka": "skawa",
+    "podpis_mapki": "Dzisiejszy bieg Skawy w zasięgu mapy, a nie wytyczona granica podziału.",
+    "notatka": "Oznaczenie umowne: źródła opisują podział względem Skawy (m.in. ziemian za Skawą w stronę Skawiny przyznano Kazimierzowi i Wacławowi, a także stacje w Mucharzu). Zaznaczono dzisiejszy bieg rzeki w zasięgu mapy, a nie wytyczoną granicę działów."
+  },
+  "1445-1564-C-002": {
+    "kontekst": "Kraków",
+    "notatka": "Kropka umowna w Krakowie. Źródło wymienia Kraków oraz okoliczne miejscowości i miasteczka, bez nazw; powiatu nie wymienia."
+  },
+  "1445-1564-C-004": {
+    "kontekst": "Kraków",
+    "notatka": "Kropka umowna w Krakowie. Źródło mówi o wylewie Wisły w Krakowie i okolicy, bez granic zalania; nie wymienia Skawy, Soły ani wsi powiatu."
   }
 }

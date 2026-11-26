@@ -58,5 +58,17 @@
   "lat": 49.7065,
   "osm": "relation/1751331",
   "opis": "Żywiec, powiat żywiecki, województwo śląskie, 34-300, Polska"
+ },
+ "Koźle": {
+  "lon": 18.1444,
+  "lat": 50.3359,
+  "osm": "node/353909243",
+  "opis": "Koźle, Kędzierzyn-Koźle, powiat kędzierzyńsko-kozielski, woj"
+ },
+ "Będzin": {
+  "lon": 19.1322,
+  "lat": 50.3231,
+  "osm": "relation/2832469",
+  "opis": "Będzin, powiat będziński, Górnośląsko-Zagłębiowska Metropol"
  }
 }

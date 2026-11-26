@@ -98,7 +98,7 @@
     // Pliki mogą chwilowo pochodzić z różnych publikacji (pamięć podręczna). Bez geometrii wydarzenie zostaje na liście.
     D.events.forEach(function (e) { if (e.obszar && !D.obszaryWgId[e.obszar]) e.na_mapie = false; });
     // Epidemia leży na spodzie; zaraza bydła i głód na tym samym obszarze rysują się na niej kreskowaniem.
-    var kolejnosc = { inne: -2, osadnictwo: -1, epidemia: 0, epizootia: 1, glod: 2 };
+    var kolejnosc = { zmiana_wladzy_granic: -3, inne: -2, osadnictwo: -1, epidemia: 0, epizootia: 1, glod: 2 };
     var obs = D.events.filter(function (e) { return e.rodzaj === 'obszar' && e.na_mapie; })
       .sort(function (a, b) { return kolejnosc[a.typ] - kolejnosc[b.typ]; });
     d3.select('#w-obszary').selectAll('path').data(obs, function (e) { return e.id; }).join('path')
@@ -107,8 +107,12 @@
       .attr('tabindex', 0).attr('role', 'link')
       .attr('aria-label', function (e) { return e.tytul + ', ' + e.data + ', pewność ' + e.pewnosc; })
       .on('click', function (ev, e) {
-        var nakladki = widoczne().filter(function (x) { return x.obszar === e.obszar; });
-        if (nakladki.length > 1) { pokazListe('Obszar: ' + e.miejsce_obszaru, nakladki, ev.clientX, ev.clientY); }
+        // Obszary zmian władzy zachodzą na siebie i na inne: wtedy lista obejmuje wszystko pod kursorem.
+        var pod = podKursorem(ev, '#w-obszary > path');
+        var klucze = pod.some(function (x) { return x.typ === 'zmiana_wladzy_granic'; }) ? pod.map(function (x) { return x.obszar; }) : [e.obszar];
+        var nakladki = widoczne().filter(function (x) { return klucze.indexOf(x.obszar) >= 0; });
+        var jeden = nakladki.every(function (x) { return x.obszar === e.obszar; });
+        if (nakladki.length > 1) { pokazListe(jeden ? 'Obszar: ' + e.miejsce_obszaru : 'W tym miejscu', nakladki, ev.clientX, ev.clientY); }
         else { idz(e); }
       })
       .on('keydown', function (ev, e) { if (ev.key === 'Enter') idz(e); })
@@ -128,7 +132,11 @@
       .attr('class', function (e) { return 'linia linia-' + e.linia_typ + (e.hipoteza ? ' linia-hip' : ''); })
       .attr('tabindex', 0).attr('role', 'link')
       .attr('aria-label', function (e) { return e.tytul + ', ' + e.data + ', pewność ' + e.pewnosc; })
-      .on('click', function (ev, e) { idz(e); })
+      .on('click', function (ev, e) {
+        // Kilka wydarzeń może leżeć na tej samej linii (bieg Skawy): wtedy lista zamiast tylko wierzchniego.
+        var pod = podKursorem(ev, '#w-linie > g');
+        if (pod.length > 1) { pokazListe('Na tej linii', pod, ev.clientX, ev.clientY); } else { idz(e); }
+      })
       .on('keydown', function (ev, e) { if (ev.key === 'Enter') idz(e); })
       .on('mouseenter focus', function (ev, e) { pokazDymek(e, ev); })
       .on('mouseleave blur', schowajDymek);
@@ -136,6 +144,15 @@
       .join('path').attr('class', function (x) { return x.k; }).attr('d', function (x) { return x.d; });
   }
   function idz(e) { zapiszStan(); location.href = e.url + '#' + kodStanu(); }
+  // Wydarzenia, których kształty leżą pod punktem kliknięcia (także przykryte innymi).
+  function podKursorem(ev, selektor) {
+    var wynik = [];
+    document.elementsFromPoint(ev.clientX, ev.clientY).forEach(function (n) {
+      var el = n.closest(selektor);
+      if (el && wynik.indexOf(el.__data__) < 0) wynik.push(el.__data__);
+    });
+    return wynik;
+  }
 
   /* ---------- stan w adresie ---------- */
   function kodStanu() {
