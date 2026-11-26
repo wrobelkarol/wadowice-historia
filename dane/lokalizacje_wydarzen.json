@@ -285,5 +285,118 @@
   "1445-1564-C-004": {
     "kontekst": "Kraków",
     "notatka": "Kropka umowna w Krakowie. Źródło mówi o wylewie Wisły w Krakowie i okolicy, bez granic zalania; nie wymienia Skawy, Soły ani wsi powiatu."
+  },
+  "1815-1866-A-005": {
+    "miejscowosci": [
+      "Wadowice"
+    ],
+    "przyblizony": true,
+    "notatka": "List pochodził „z okolic Wadowic”, bez nazwy wsi. Zaznaczono miasto."
+  },
+  "1815-1866-A-030": {
+    "miejscowosci": [
+      "Barwałd Dolny",
+      "Barwałd Średni",
+      "Barwałd Górny"
+    ],
+    "notatka": "Źródło podaje łączną liczbę zmarłych w trzech Barwałdach."
+  },
+  "1815-1866-B-001": {
+    "kontekst": "Oświęcim",
+    "notatka": "Kropka umowna w Oświęcimiu. Źródło mówi o granicy naprzeciw Wolnego Miasta Krakowa i o służbie wzdłuż Soły, bez miejscowości powiatu."
+  },
+  "1815-1866-B-004": {
+    "rzeka": "skawa",
+    "lata": [
+      1826,
+      1843,
+      1844,
+      1845,
+      1846,
+      1864
+    ],
+    "data_tekst": "1826, 1843–1846, 1864",
+    "podpis_mapki": "Dzisiejszy bieg Skawy w zasięgu mapy, a nie zasięg zalania.",
+    "notatka": "Źródło wymienia lata wylewów, bez miejsc i strat. Zaznaczono dzisiejszy bieg Skawy w zasięgu mapy, a nie zasięg zalania."
+  },
+  "1815-1866-B-005": {
+    "kontekst": "Oświęcim",
+    "notatka": "Kropka umowna w Oświęcimiu, jednym z końców nadzorowanego odcinka granicy (Oświęcim–Bochnia). Źródło nie wymienia miejscowości powiatu."
+  },
+  "1815-1866-C-003": {
+    "miejscowosci": [
+      "Zator",
+      "Wadowice",
+      "Andrychów",
+      "Kęty"
+    ],
+    "przyblizony": true,
+    "notatka": "Zaznaczono tylko miasta wymienione w źródle i widoczne na mapie. Do Związku należały całe dawne księstwa oświęcimskie i zatorskie, na wschód do potoku Cedron."
+  },
+  "1815-1866-C-010": {
+    "kontekst": "Oświęcim",
+    "notatka": "Kropka umowna w Oświęcimiu. Źródło mówi o wojskach w Oświęcimiu i Zatorze oraz ich okolicach, bez gmin powiatu."
+  },
+  "1815-1866-C-011": {
+    "linia": [
+      "Zator",
+      "Wadowice",
+      "Zembrzyce"
+    ],
+    "podpis_mapki": "Schemat drogi Zator–Wadowice w stronę Suchej, a nie jej przebieg.",
+    "notatka": "Linia schematyczna: łączy Zator, Wadowice i Zembrzyce (kierunek na Suchą, która nie ma punktu w danych mapy). To nie jest przebieg traktu."
+  },
+  "1815-1866-C-012": {
+    "kontekst": "Żywiec",
+    "notatka": "Kropka umowna w Żywcu, jednej z miejscowości na trasie wymienionej w źródle (Lipnik, Żywiec, Sucha, Maków, Jordanów)."
+  },
+  "1815-1866-C-013": {
+    "miejscowosci": [
+      "Andrychów"
+    ],
+    "notatka": "Zjawisko dotyczy andrychowskiego ośrodka tkackiego; zaznaczono Andrychów."
+  },
+  "1815-1866-C-014": {
+    "miejscowosci": [
+      "Zator",
+      "Spytkowice",
+      "Graboszyce",
+      "Przeciszów",
+      "Głębowice",
+      "Bielany"
+    ],
+    "przyblizony": true,
+    "notatka": "Zaznaczono wsie kwater wymienione w dzienniku, które są w danych mapy. Źródło wymienia też Grójec, Dwory, Jankowice i Podgórze.",
+    "data_tekst": "IX–XI 1831"
+  },
+  "1815-1866-C-015": {
+    "linia": [
+      "Myślenice",
+      "Kalwaria Zebrzydowska",
+      "Wadowice",
+      "Andrychów",
+      "Kęty"
+    ],
+    "podpis_mapki": "Schemat marszruty przez miasta wymienione w źródle.",
+    "notatka": "Linia łączy miasta z opisu marszruty. To schemat, nie dokładna trasa."
+  },
+  "1815-1866-C-016": {
+    "lata": [
+      1816,
+      1818,
+      1826,
+      1830,
+      1834,
+      1839,
+      1843,
+      1844,
+      1845
+    ],
+    "data_tekst": "1816, 1818, 1826, 1830, 1834, 1839, 1843–1845",
+    "notatka": "Źródło mówi o całym dorzeczu Wisły po Kraków, bez miejscowości."
+  },
+  "1815-1866-C-017": {
+    "kontekst": "Kraków",
+    "notatka": "Kropka w Krakowie, którego dotyczy źródło; o powiecie nie ma w nim mowy."
   }
 }

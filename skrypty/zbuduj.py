@@ -624,6 +624,8 @@ def strona_o_projekcie(wszystkie, epoki, wygenerowano, projekt):
     gminy = ["Andrychów", "Brzeźnica", "Kalwaria Zebrzydowska", "Lanckorona", "Mucharz", "Spytkowice", "Stryszów", "Tomice", "Wadowice", "Wieprz"]
     z_wyd = {w["gmina"] for w in wyd if w["gmina"]}
     puste = [g for g in gminy if g not in z_wyd]
+    zdanie_o_pustych = (f"{', '.join(puste)}: brak wydarzeń przypisanych do tych gmin." if puste else
+                        "Każda gmina powiatu ma dziś co najmniej jedno wydarzenie, ale w wielu miejscowościach i okresach nie ma żadnego.")
     gotowe = [f'{x["od"]}–{x["do"]}' for x in epoki if x["gotowa"]]
     wkrotce = [f'{x["od"]}–{x["do"]}' for x in epoki if not x["gotowa"]]
     ile = {p: sum(1 for w in wyd if w["pewnosc"] == p) for p in "ABCD"}
@@ -673,7 +675,7 @@ def strona_o_projekcie(wszystkie, epoki, wygenerowano, projekt):
 <p>Mapa domyślnie pokazuje wydarzenia punktowe o pewności A i B jako pełne kropki. Pewność C można włączyć w legendzie, wtedy kropka jest samym obrysem. Zjawiska obszarowe są widoczne także przy pewności C, bo w epokach wczesnych nie ma lepszych danych.</p>
 
 <h2>Brak wydarzeń nie znaczy, że nic się nie działo</h2>
-<p>{e(', '.join(puste))}: te gminy nie mają dziś żadnego wydarzenia. To brak dowodu w sprawdzonych źródłach, a nie dowód, że nic się tam nie działo. Tak samo należy czytać każde puste miejsce i każdy pusty okres na mapie.</p>
+<p>{e(zdanie_o_pustych)} To brak dowodu w sprawdzonych źródłach, a nie dowód, że nic się tam nie działo. Tak samo należy czytać każde puste miejsce i każdy pusty okres na mapie.</p>
 
 <h2>Ograniczenia</h2>
 <ul>
