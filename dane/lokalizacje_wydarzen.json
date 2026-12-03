@@ -398,5 +398,28 @@
   "1815-1866-C-017": {
     "kontekst": "Kraków",
     "notatka": "Kropka w Krakowie, którego dotyczy źródło; o powiecie nie ma w nim mowy."
+  },
+  "1914-1918-A-003": {
+    "miejscowosci": [
+      "Andrychów",
+      "Roczyny",
+      "Inwałd"
+    ],
+    "notatka": "Zdanie źródła wymienia dzwony z kościołów w Andrychowie, Roczynach i Inwałdzie. Zaznaczono granice tych trzech miejscowości."
+  },
+  "1914-1918-B-007": {
+    "miejscowosci": [
+      "Ryczów",
+      "Spytkowice",
+      "Gierałtowice"
+    ],
+    "notatka": "Tarczę z Zatora (poza powiatem) obwożono m.in. po tych wsiach powiatu. Zaznaczono granice trzech wsi z listy w źródle, nie całą trasę objazdu."
+  },
+  "1914-1918-A-025": {
+    "miejscowosci": [
+      "Przytkowice",
+      "Stanisław Górny"
+    ],
+    "notatka": "Źródło mówi o gminach Przytkowice i Stanisław Górny, bez wskazania wsi. Zaznaczono granice miejscowości o tych nazwach, położenie umowne."
   }
 }
