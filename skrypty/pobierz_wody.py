@@ -19,6 +19,7 @@ WY = ROOT / "dane" / "geo"
 BBOX = pobierz_osm.BBOX
 TOL = 0.02  # km
 MIN_POWIERZCHNIA_KM2 = 0.0002  # pomijamy najmniejsze oczka wodne
+DUZE_JEZIORO_KM2 = 0.3  # od tej powierzchni zbiornik jest na mapie od początku
 
 ZAPYTANIA = {
     "wody_linie": f"""[out:json][timeout:180];
@@ -53,8 +54,14 @@ def main():
     for w in dane("wody_linie"):
         if "geometry" in w and w["tags"]["waterway"] in linie:
             linie[w["tags"]["waterway"]].append(uproszczona(w["geometry"]))
-    cechy = [{"type": "Feature", "geometry": {"type": "MultiLineString", "coordinates": linie[k]},
-              "properties": {"rodzaj": k}} for k in ("stream", "canal", "river") if linie[k]]
+    def kolekcja(cechy):
+        return {"type": "FeatureCollection", "attribution": "© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright", "features": cechy}
+
+    def zapisz(nazwa, cechy):
+        WY.mkdir(parents=True, exist_ok=True)
+        plik = WY / f"{nazwa}.geojson"
+        plik.write_text(json.dumps(kolekcja(cechy), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        print(f"{nazwa}.geojson: {len(cechy)} cech, {plik.stat().st_size // 1024} KB")
 
     poligony = []
     for el in dane("wody_zbiorniki"):
@@ -68,16 +75,17 @@ def main():
             for r, zamk in geo.zszyj(zewn):
                 if zamk and len(r) >= 4:
                     poligony.append([r])
-    poligony = [p for p in poligony if geo.pole_i_srodek(p[0])[0] * 7900 >= MIN_POWIERZCHNIA_KM2]  # stopnie² -> km² (ok. 50°N)
-    if poligony:
-        cechy.append({"type": "Feature", "geometry": {"type": "MultiPolygon", "coordinates": poligony},
-                      "properties": {"rodzaj": "jezioro"}})
+    pola = [(p, geo.pole_i_srodek(p[0])[0] * 7900) for p in poligony]  # stopnie² -> km² (ok. 50°N)
+    duze = [p for p, km2 in pola if km2 >= DUZE_JEZIORO_KM2]
+    male = [p for p, km2 in pola if MIN_POWIERZCHNIA_KM2 <= km2 < DUZE_JEZIORO_KM2]
 
-    WY.mkdir(parents=True, exist_ok=True)
-    obj = {"type": "FeatureCollection", "attribution": "© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright", "features": cechy}
-    plik = WY / "wody.geojson"
-    plik.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"wody.geojson: {len(cechy)} cech, {plik.stat().st_size // 1024} KB; zbiorników: {len(poligony)}")
+    def cecha(rodzaj, geom_typ, wsp):
+        return {"type": "Feature", "geometry": {"type": geom_typ, "coordinates": wsp}, "properties": {"rodzaj": rodzaj}}
+
+    # Plik główny (zawsze ładowany): rzeki i duże jeziora. Plik drobny: potoki, kanały, małe zbiorniki (po przybliżeniu).
+    zapisz("wody", [cecha("river", "MultiLineString", linie["river"]), cecha("jezioro", "MultiPolygon", duze)])
+    zapisz("wody_drobne", [cecha("stream", "MultiLineString", linie["stream"]), cecha("canal", "MultiLineString", linie["canal"]),
+                           cecha("jezioro", "MultiPolygon", male)])
 
 
 if __name__ == "__main__":
