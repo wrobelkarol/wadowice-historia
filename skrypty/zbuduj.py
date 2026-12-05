@@ -144,7 +144,10 @@ def wybierz_pliki(katalog, statusy):
 
 
 def czy_pokazac(rek):
-    st = rek.get("weryfikacja", {}).get("status", "")
+    w = rek.get("weryfikacja", {})
+    st = w.get("status", "")
+    if w.get("na_mape") is False:  # decyzja weryfikatora: rekord zostaje w danych, ale nie jest wydarzeniem na mapie
+        return False
     return bool(st) and not st.startswith("duplikat") and st not in ROLE_ODRZUCONE
 
 
