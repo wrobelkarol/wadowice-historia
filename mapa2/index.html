@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mapa powiatu wadowickiego, 0–1945</title>
+<meta name="description" content="Mapa powiatu wadowickiego z suwakiem lat.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="strona-mapy">
+
+<header class="naglowek">
+  <h1>Powiat wadowicki <span class="lata-tytul">0–1945</span></h1>
+  <nav aria-label="Główne">
+    <a href="../">Mapa wydarzeń</a>
+    <a href="../wydarzenia/">Wszystkie wydarzenia</a>
+    <a href="../o-projekcie/">O projekcie</a>
+  </nav>
+</header>
+
+<main id="mapa" tabindex="0" role="group" aria-label="Mapa powiatu wadowickiego. Strzałki przesuwają, plus i minus przybliżają.">
+  <svg id="plotno" xmlns="http://www.w3.org/2000/svg">
+    <defs><clipPath id="przyciecie" clipPathUnits="userSpaceOnUse"><path id="przyciecie-sciezka"></path></clipPath></defs>
+    <g id="swiat">
+      <g id="w-kontekst" display="none"></g>
+      <g id="w-drogi" clip-path="url(#przyciecie)"></g>
+      <g id="w-gminy"></g>
+      <path id="w-powiat"></path>
+    </g>
+    <g id="e-miejsca"></g>
+  </svg>
+  <p id="pusto" hidden></p>
+</main>
+
+<button type="button" class="kontekst-btn" aria-pressed="false">Pokaż szerszy kontekst</button>
+
+<div class="zoom" role="group" aria-label="Przybliżenie mapy">
+  <button type="button" id="zoom-plus" aria-label="Przybliż">+</button>
+  <button type="button" id="zoom-minus" aria-label="Oddal">−</button>
+</div>
+
+<section class="suwak-panel" aria-label="Zakres lat">
+  <div class="suwak-gora">
+    <output id="lata-odczyt" aria-live="polite"></output>
+  </div>
+  <div id="suwak" class="suwak">
+    <div id="suwak-epoki"></div>
+    <div id="suwak-zakres" class="suwak-zakres"></div>
+    <div id="uchwyt-od" class="uchwyt" role="slider" tabindex="0" aria-label="Rok początkowy"></div>
+    <div id="uchwyt-do" class="uchwyt" role="slider" tabindex="0" aria-label="Rok końcowy"></div>
+  </div>
+  <div id="suwak-lata" class="suwak-lata" aria-hidden="true"></div>
+  <p class="atrybucja">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)</p>
+</section>
+
+<noscript><p class="bez-js">Mapa wymaga JavaScriptu.</p></noscript>
+
+<script src="../assets/vendor/d3-7.9.0.min.js"></script>
+<script src="../assets/konfiguracja.js"></script>
+<script src="../assets/mapa2.js"></script>
+</body>
+</html>

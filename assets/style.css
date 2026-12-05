@@ -117,6 +117,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .naglowek { position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; gap: 2px 20px; align-items: baseline; justify-content: space-between; padding: 10px 16px 8px; background: #fff; border-bottom: 1px solid var(--czern); z-index: 3; }
 .naglowek h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.005em; line-height: 1.25; }
 .lata-tytul { font-weight: 400; }
+.naglowek-tytul { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; }
+.link-robocza { font-size: 15px; font-weight: 600; color: var(--czerwony); }
 .naglowek nav { display: flex; gap: 16px; font-size: 15px; }
 
 .zoom { position: absolute; right: 12px; bottom: 112px; display: flex; flex-direction: column; z-index: 2; }
