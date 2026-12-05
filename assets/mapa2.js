@@ -9,6 +9,7 @@
 
   var sv = d3.select('#plotno'), swiat = d3.select('#swiat'), gMiejsca = d3.select('#e-miejsca');
   var dotyk = window.matchMedia('(pointer: coarse)').matches;
+  var MAX_PRZYBLIZENIE = 40; // ile razy można przybliżyć względem widoku startowego (główna strona: K.maxPrzyblizenie)
   var stan = { od: 0, do: 1945, kontekst: false };
   var D = {}, tr = d3.zoomIdentity, W = 0, H = 0, widokStartowy = null, doWidoku = null, widokKontekstu = null, kontekstDane = null, ruszona = false;
   var zoom = d3.zoom();
@@ -148,7 +149,7 @@
       zakresSwiata = [[ko0[0] - z, ko0[1] - z - u.gora / kKontekst], [ko1[0] + z, ko1[1] + z + u.dol / kKontekst]];
       kMin = kKontekst;
     }
-    zoom.scaleExtent([kMin, kStart * K.maxPrzyblizenie]).extent([[0, 0], [W, H]]).translateExtent(zakresSwiata);
+    zoom.scaleExtent([kMin, kStart * MAX_PRZYBLIZENIE]).extent([[0, 0], [W, H]]).translateExtent(zakresSwiata);
     if (srodek) sv.call(zoom.transform, d3.zoomIdentity.translate(W / 2 - staryK * srodek[0], H / 2 - staryK * srodek[1]).scale(staryK));
   }
 
