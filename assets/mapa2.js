@@ -43,26 +43,10 @@
     var gminy = D.gminy.features; // wszystkie gminy, także wewnątrz powiatu: granice kreskowane
     d3.select('#w-gminy').selectAll('path').data(gminy).join('path').attr('d', function (f) { return sciezka(f.geometry); });
     d3.select('#przyciecie-sciezka').attr('d', sciezka(D.zasieg.features[0].geometry));
-    if (D.wody) rysujWody(D.wody, '#w-wody-glowne');
     var klasy = ['droga-0', 'droga-1', 'droga-2', 'droga-3', 'droga-4'];
     d3.select('#w-drogi').selectAll('path.droga').data(D.drogi.features).join('path')
       .attr('class', function (f) { return 'droga ' + klasy[f.properties.klasa]; })
       .attr('d', function (f) { return sciezka(f.geometry); });
-  }
-
-  // Rzeki i duże jeziora są od początku; potoki, kanały i małe zbiorniki doczytują się po przybliżeniu.
-  var PX_KM_WODY_DROBNE = 40;
-  function rysujWody(g, cel) {
-    var kolejnosc = { jezioro: 0, canal: 1, stream: 2, river: 3 };
-    var cechy = g.features.slice().sort(function (a, b) { return kolejnosc[a.properties.rodzaj] - kolejnosc[b.properties.rodzaj]; });
-    d3.select(cel).selectAll('path').data(cechy).join('path')
-      .attr('class', function (f) { return 'woda woda-' + f.properties.rodzaj; })
-      .attr('d', function (f) { return sciezka(f.geometry); });
-  }
-  function doczytajWodyDrobne() {
-    if (D.wodyDrobne) return;
-    D.wodyDrobne = true;
-    json(DANE + 'geo/wody_drobne.geojson').then(function (g) { rysujWody(g, '#w-wody-drobne'); }).catch(function () {});
   }
 
   /* ---------- stan w adresie ---------- */
@@ -165,7 +149,6 @@
     var k = tr.k, ekr = function (p) { return [p[0] * k + tr.x, p[1] * k + tr.y]; };
     swiat.attr('transform', tr.toString());
     if (k >= K.pxKmDrobneDrogi) doczytajDrobne();
-    if (k >= PX_KM_WODY_DROBNE) doczytajWodyDrobne();
     if (k >= K.pxKmPrzysiolki) doczytajPrzysiolki();
     d3.select('#w-drogi').classed('z-drobnymi', k >= K.pxKmDrobneDrogi);
 
@@ -322,10 +305,9 @@
   }
   Promise.all([
     json(DANE + 'epoki.json'), json(DANE + 'geo/powiat.geojson'), json(DANE + 'geo/gminy.geojson'), json(DANE + 'geo/zasieg.geojson'),
-    json(DANE + 'geo/drogi.geojson'), json(DANE + 'geo/miejscowosci.geojson'),
-    json(DANE + 'geo/wody.geojson').catch(function () { return null; }) // mapa działa też bez warstwy wód
+    json(DANE + 'geo/drogi.geojson'), json(DANE + 'geo/miejscowosci.geojson')
   ]).then(function (w) {
-    D = { epoki: w[0], powiat: w[1], gminy: w[2], zasieg: w[3], drogi: w[4], wody: w[6] };
+    D = { epoki: w[0], powiat: w[1], gminy: w[2], zasieg: w[3], drogi: w[4] };
     D.miejscowosciPosort = w[5].features.map(function (f, i) {
       var p = f.properties;
       return { id: i, nazwa: p.nazwa, typ: p.typ, wew: p.w_powiecie, miasto: p.typ === 'town' || p.typ === 'city', xy: rzut(f.geometry.coordinates), lud: p.ludnosc || 0 };
