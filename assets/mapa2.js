@@ -48,7 +48,17 @@
       opis: 'Mapa katastralna Barwałdu Górnego z 1845 roku',
       // pełna rozdzielczość skanu, doczytywana dopiero po przybliżeniu
       hd: { plik: DANE + 'mapy/barwald_gorny_1845_hd.webp', w: 5616, h: 6478,
-            macierz: 'matrix(0.000554558 -3.38024e-05 3.38024e-05 0.000554558 4.96528399 1.55681258)' } }
+            macierz: 'matrix(0.000554558 -3.38024e-05 3.38024e-05 0.000554558 4.96528399 1.55681258)' } },
+    { id: 'barwald-sredni-1845', rok: 1845, plik: DANE + 'mapy/barwald_sredni_1845.webp', w: 2337, h: 2840,
+      macierz: 'matrix(0.00169234109 -0.000107426535 0.000107426535 0.00169234109 3.17792469 0.0202859988)',
+      opis: 'Mapa katastralna Barwałdu Średniego z 1845 roku',
+      hd: { plik: DANE + 'mapy/barwald_sredni_1845_hd.webp', w: 5453, h: 6626,
+            macierz: 'matrix(0.000725289041 -4.60399436e-05 4.60399436e-05 0.000725289041 3.17792469 0.0202859988)' } },
+    { id: 'stanislaw-1845', rok: 1845, plik: DANE + 'mapy/stanislaw_1845.webp', w: 2554, h: 2954,
+      macierz: 'matrix(0.00190068366 -0.000124577389 0.000124577389 0.00190068366 5.53398655 -3.78387877)',
+      opis: 'Mapa katastralna Stanisławia (Górnego i Dolnego) z 1845 roku. Brakuje arkusza VII',
+      hd: { plik: DANE + 'mapy/stanislaw_1845_hd.webp', w: 5108, h: 5908,
+            macierz: 'matrix(0.000950341832 -6.22886945e-05 6.22886945e-05 0.000950341832 5.53398655 -3.78387877)' } }
   ];
   function rysujMapyHist() {
     d3.select('#w-mapy-hist').selectAll('image').data(MAPY_HIST, function (m) { return m.id; }).join('image')
@@ -66,10 +76,20 @@
     };
     podglad.src = m.hd.plik;
   }
+  // Czy obraz (prostokąt w jego własnych pikselach przekształcony macierzą) zachodzi na widoczny fragment mapy?
+  function naEkranie(m) {
+    var v = /matrix\(([^)]+)\)/.exec(m.macierz)[1].split(' ').map(Number);
+    var k = tr.k, ok = false, xs = [], ys = [];
+    [[0, 0], [m.w, 0], [0, m.h], [m.w, m.h]].forEach(function (c) {
+      var x = v[0] * c[0] + v[2] * c[1] + v[4], y = v[1] * c[0] + v[3] * c[1] + v[5];
+      xs.push(x * k + tr.x); ys.push(y * k + tr.y);
+    });
+    return Math.max.apply(null, xs) > 0 && Math.min.apply(null, xs) < W && Math.max.apply(null, ys) > 0 && Math.min.apply(null, ys) < H;
+  }
   function odswiezMapyHist() {
     var duze = tr.k >= widokStartowy.k * PRZYBLIZENIE_HD;
     d3.select('#w-mapy-hist').selectAll('image').each(function (m) {
-      if (duze && m.rok >= stan.od && m.rok <= stan.do) doczytajHd(m, this);
+      if (duze && m.rok >= stan.od && m.rok <= stan.do && naEkranie(m)) doczytajHd(m, this);
     });
     d3.select('#w-mapy-hist').selectAll('image').attr('display', function (m) { return m.rok >= stan.od && m.rok <= stan.do ? null : 'none'; });
     d3.select('#w-mapy-hist').attr('display', null);
