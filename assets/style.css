@@ -18,6 +18,15 @@ html, body { margin: 0; background: #fff; color: var(--czern); font-family: var(
 a { color: inherit; }
 a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2.5px solid var(--czern); outline-offset: 2px; }
 
+/* ---------- podstrona mapa2: wody i granice gmin ---------- */
+.mapa-baza #w-gminy path { stroke: var(--ciemny); stroke-width: 1; stroke-dasharray: 6 4; }
+.woda { vector-effect: non-scaling-stroke; pointer-events: none; }
+.woda-river, .woda-stream, .woda-canal { fill: none; stroke: var(--rzeka); stroke-linecap: round; stroke-linejoin: round; }
+.woda-river { stroke-width: 3; }
+.woda-canal { stroke-width: 1.4; }
+.woda-stream { stroke-width: 1; }
+.woda-jezioro { fill: #a9cde6; stroke: var(--rzeka); stroke-width: 1; fill-rule: evenodd; }
+
 /* ---------- strona mapy ---------- */
 .strona-mapy { position: fixed; inset: 0; overflow: hidden; }
 #mapa { position: absolute; inset: 0; outline: none; }

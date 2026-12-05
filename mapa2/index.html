@@ -7,7 +7,7 @@
 <meta name="description" content="Mapa powiatu wadowickiego z suwakiem lat.">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body class="strona-mapy">
+<body class="strona-mapy mapa-baza">
 
 <header class="naglowek">
   <h1>Powiat wadowicki <span class="lata-tytul">0–1945</span></h1>
@@ -23,6 +23,7 @@
     <defs><clipPath id="przyciecie" clipPathUnits="userSpaceOnUse"><path id="przyciecie-sciezka"></path></clipPath></defs>
     <g id="swiat">
       <g id="w-kontekst" display="none"></g>
+      <g id="w-wody" clip-path="url(#przyciecie)"></g>
       <g id="w-drogi" clip-path="url(#przyciecie)"></g>
       <g id="w-gminy"></g>
       <path id="w-powiat"></path>
