@@ -9,7 +9,7 @@
 
   var sv = d3.select('#plotno'), swiat = d3.select('#swiat'), gMiejsca = d3.select('#e-miejsca');
   var dotyk = window.matchMedia('(pointer: coarse)').matches;
-  var MAX_PRZYBLIZENIE = 40; // ile razy można przybliżyć względem widoku startowego (główna strona: K.maxPrzyblizenie)
+  var MAX_PRZYBLIZENIE = 150; // ile razy można przybliżyć względem widoku startowego (główna strona: K.maxPrzyblizenie)
   var stan = { od: 0, do: 1945, kontekst: false };
   var D = {}, tr = d3.zoomIdentity, W = 0, H = 0, widokStartowy = null, doWidoku = null, widokKontekstu = null, kontekstDane = null, ruszona = false;
   var zoom = d3.zoom();
@@ -45,7 +45,10 @@
   var MAPY_HIST = [
     { id: 'barwald-gorny-1845', rok: 1845, plik: DANE + 'mapy/barwald_gorny_1845.webp', w: 2340, h: 2699,
       macierz: 'matrix(0.00133093927 -8.11256639e-05 8.11256639e-05 0.00133093927 4.96528399 1.55681258)',
-      opis: 'Mapa katastralna Barwałdu Górnego z 1845 roku' }
+      opis: 'Mapa katastralna Barwałdu Górnego z 1845 roku',
+      // pełna rozdzielczość skanu, doczytywana dopiero po przybliżeniu
+      hd: { plik: DANE + 'mapy/barwald_gorny_1845_hd.webp', w: 5616, h: 6478,
+            macierz: 'matrix(0.000554558 -3.38024e-05 3.38024e-05 0.000554558 4.96528399 1.55681258)' } }
   ];
   function rysujMapyHist() {
     d3.select('#w-mapy-hist').selectAll('image').data(MAPY_HIST, function (m) { return m.id; }).join('image')
@@ -53,7 +56,21 @@
       .attr('transform', function (m) { return m.macierz; }).attr('aria-label', function (m) { return m.opis; })
       .style('pointer-events', 'none');
   }
+  var PRZYBLIZENIE_HD = 5; // krotność widoku startowego, od której doczytujemy wersję w pełnej rozdzielczości
+  function doczytajHd(m, el) {
+    if (m._hd || !m.hd) return;
+    m._hd = true;
+    var podglad = new Image();
+    podglad.onload = function () { // podmiana dopiero po wczytaniu, żeby mapa nie migała
+      d3.select(el).attr('href', m.hd.plik).attr('width', m.hd.w).attr('height', m.hd.h).attr('transform', m.hd.macierz);
+    };
+    podglad.src = m.hd.plik;
+  }
   function odswiezMapyHist() {
+    var duze = tr.k >= widokStartowy.k * PRZYBLIZENIE_HD;
+    d3.select('#w-mapy-hist').selectAll('image').each(function (m) {
+      if (duze && m.rok >= stan.od && m.rok <= stan.do) doczytajHd(m, this);
+    });
     d3.select('#w-mapy-hist').selectAll('image').attr('display', function (m) { return m.rok >= stan.od && m.rok <= stan.do ? null : 'none'; });
     d3.select('#w-mapy-hist').attr('display', null);
   }
