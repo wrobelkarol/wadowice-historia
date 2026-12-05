@@ -38,11 +38,31 @@
     return [x0, y0, x1, y1];
   }
 
+  /* ---------- historyczne mapy nałożone na podkład ----------
+     Obraz jest dopasowany do obrysu miejscowości z OSM (transformacja podobieństwa z 4 punktów kontrolnych),
+     macierz przenosi piksele obrazu na kilometry świata mapy. Widoczny, gdy zakres lat obejmuje rok. */
+  var MAPY_HIST = [
+    { id: 'barwald-gorny-1845', rok: 1845, plik: DANE + 'mapy/barwald_gorny_1845.webp', w: 2340, h: 2699,
+      macierz: 'matrix(0.00133093927 -8.11256639e-05 8.11256639e-05 0.00133093927 4.96528399 1.55681258)',
+      opis: 'Mapa katastralna Barwałdu Górnego z 1845 roku' }
+  ];
+  function rysujMapyHist() {
+    d3.select('#w-mapy-hist').selectAll('image').data(MAPY_HIST, function (m) { return m.id; }).join('image')
+      .attr('href', function (m) { return m.plik; }).attr('width', function (m) { return m.w; }).attr('height', function (m) { return m.h; })
+      .attr('transform', function (m) { return m.macierz; }).attr('aria-label', function (m) { return m.opis; })
+      .style('pointer-events', 'none');
+  }
+  function odswiezMapyHist() {
+    d3.select('#w-mapy-hist').selectAll('image').attr('display', function (m) { return m.rok >= stan.od && m.rok <= stan.do ? null : 'none'; });
+    d3.select('#w-mapy-hist').attr('display', null);
+  }
+
   function rysujPodklad() {
     d3.select('#w-powiat').attr('d', sciezka(D.powiat.features[0].geometry));
     var gminy = D.gminy.features; // wszystkie gminy, także wewnątrz powiatu: granice kreskowane
     d3.select('#w-gminy').selectAll('path').data(gminy).join('path').attr('d', function (f) { return sciezka(f.geometry); });
     d3.select('#przyciecie-sciezka').attr('d', sciezka(D.zasieg.features[0].geometry));
+    rysujMapyHist();
     var klasy = ['droga-0', 'droga-1', 'droga-2', 'droga-3', 'droga-4'];
     d3.select('#w-drogi').selectAll('path.droga').data(D.drogi.features).join('path')
       .attr('class', function (f) { return 'droga ' + klasy[f.properties.klasa]; })
@@ -152,6 +172,7 @@
     if (k >= K.pxKmPrzysiolki) doczytajPrzysiolki();
     d3.select('#w-drogi').classed('z-drobnymi', k >= K.pxKmDrobneDrogi);
 
+    odswiezMapyHist();
     var zajete = przeszkodyUi(), miejscaUkl = [];
     function dodaj(id, kl, t, font, s, h) {
       var w = szer(t, font) + 2;
